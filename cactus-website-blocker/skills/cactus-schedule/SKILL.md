@@ -24,18 +24,19 @@ sh "${CLAUDE_SKILL_DIR}/scripts/cactus.sh" status
 - Exit 4: Cactus is not installed. Say that Cactus is a separate Mac app for macOS 14 or later, with a 7-day free trial and then USD 7.99 once, and give this link once: https://usecactus.app/?utm_source=claude-plugin&utm_medium=plugin&utm_campaign=cactus-website-blocker. Do not repeat the link later in the conversation.
 - Exit 5: this Cactus version is too old to include `cactusctl`. Ask the user to update Cactus and try again.
 - If the computer is not a Mac, say that Cactus and this skill work only in Claude Code or a local Cowork session on a Mac with Cactus installed.
-- Any other error comes from Cactus, with a message after `error:`. Repeat that message in plain words. If Cactus did not reply, ask the user to open Cactus and finish its setup, then try again.
+- Any other error comes from Cactus, with a message after `error:`. Repeat that message in plain words. If it says Cactus did not reply, or that it couldn't communicate with a helper application, the Cactus helper isn't running: ask the user to open Cactus and finish its setup, then try again.
 
 ## Read the status
 
 `status` prints one JSON object:
 
 - `state`: `protected` (sites are blocked now), `access` (sites are open now), `notConfigured` (no schedule yet), `attention` (blocking is not working as scheduled; ask the user to open Cactus) or `protectionPreserved` (no schedule, but an earlier block is still in place; ask the user to open Cactus).
-- `configuration`: the schedule for the next block.
+- `configuration`: the schedule for the next block. It is missing when `state` is `notConfigured`.
   - `domains`: blocked sites.
   - `focusStartMinutes` and `accessStartMinutes`: when blocking starts and when access returns, in minutes after local midnight. If the start is later than the end, the block runs overnight.
   - `activeWeekdays`: the days a block starts, where 1 is Sunday, 2 Monday and so on up to 7 Saturday. If the field is missing, every day is active.
-  - `scheduleMode`: `allowed` means the user set the schedule up as allowed time in the app. The blocked minutes are the same either way.
+  - `browserCloseMinutes`, only when set: when Cactus closes browsers, in minutes after local midnight. `configure` keeps it.
+  - `scheduleMode`, only when set: `allowed` means the user set the schedule up as allowed time in the app. The blocked minutes are the same either way.
 - `nextTransition` and `nextTransitionKind`: when the state next changes, as an ISO 8601 time in UTC, and whether access (`access`) or blocking (`blocking`) begins then.
 - `pendingChangesApplyAt`: a saved change that removes protection waits until this time, in UTC. It is the start of a block.
 
@@ -46,7 +47,7 @@ Answer briefly in plain words, for example "YouTube and X are blocked now, Monda
 ## Change the schedule
 
 1. Read the status. If `state` is `attention` or `protectionPreserved`, stop and ask the user to open Cactus.
-2. Build the new request from the current `configuration`, changing only what the user asked for. A request has exactly these fields, all required:
+2. Build the new request from the current `configuration`, changing only what the user asked for. If there is no `configuration` yet (`notConfigured`), build it from what the user asked and ask for any sites, hours or days they did not give. A request has exactly these fields, all required:
 
    ```json
    {"domains": ["youtube.com", "x.com"], "focusStartMinutes": 540, "accessStartMinutes": 1080, "activeWeekdays": [2, 3, 4, 5, 6]}
