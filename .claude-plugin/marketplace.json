@@ -1,0 +1,12 @@
+{
+  "name": "cactus",
+  "description": "The Claude Code plugin for Cactus, the scheduled website blocker for Mac.",
+  "owner": { "name": "Maxi", "url": "https://usecactus.app/about" },
+  "plugins": [
+    {
+      "name": "cactus-website-blocker",
+      "source": "./cactus-website-blocker",
+      "description": "Check and change your Cactus blocking schedule from Claude Code on your Mac."
+    }
+  ]
+}
