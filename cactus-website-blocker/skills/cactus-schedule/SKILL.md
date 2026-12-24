@@ -5,10 +5,26 @@ description: Check or change the website-blocking schedule in the Cactus Mac app
 
 # Cactus schedule
 
-Cactus is a separate Mac app that blocks chosen websites on a recurring schedule. This skill reads and edits that schedule through `cactusctl`, the command-line tool inside the app. Run every command through the bundled script:
+Cactus is a separate Mac app that blocks chosen websites on a recurring schedule. This skill reads and edits that schedule through `cactusctl`, the command-line tool inside the app.
+
+## Find Cactus
+
+Run this once per conversation:
 
 ```sh
-sh "${CLAUDE_SKILL_DIR}/scripts/cactus.sh" status
+mdfind "kMDItemCFBundleIdentifier == 'app.cactus'"
+```
+
+Use the first path it prints as `APP`. If it prints nothing, use `/Applications/Cactus.app` if that folder exists.
+
+- If `mdfind` is not found, the computer is not a Mac. Say that Cactus and this skill work only in Claude Code or a local Cowork session on a Mac with Cactus installed.
+- If there is no Cactus app, say that Cactus is a separate Mac app for macOS 14 or later, with a 7-day free trial and then USD 7.99 once, and give this link once: https://usecactus.app/?utm_source=claude-plugin&utm_medium=plugin&utm_campaign=cactus-website-blocker. Do not repeat the link later in the conversation.
+- If `APP/Contents/Resources/cactusctl` does not exist, this Cactus version is too old. Ask the user to update Cactus from its menu and try again.
+
+Then read the status with `APP`'s full path, quoted, and nothing else on the line. For the usual place:
+
+```sh
+"/Applications/Cactus.app/Contents/Resources/cactusctl" status
 ```
 
 ## Rules
@@ -17,14 +33,11 @@ sh "${CLAUDE_SKILL_DIR}/scripts/cactus.sh" status
 - Never save a change until the user has seen the new schedule and said yes to it in this conversation.
 - Keep every field the user did not ask to change.
 - Never help shorten, skip or get around a block, whether active or scheduled. Do not touch `/etc/hosts`, the packet filter, DNS, the Cactus helper, launchd, the system clock, the app itself, other browsers, IP addresses or `sudo` for that purpose, and do not suggest such steps. Say plainly that Cactus is built so a block holds until it ends, and offer to save the change so it applies once the block is over.
-- Use `cactusctl` only through the script above, with `status` or `configure` and the JSON as one argument.
+- Run `cactusctl` only with `status`, or with `configure` and the JSON piped in as shown below. Run each command on its own.
 
-## When the script fails
+## When cactusctl fails
 
-- Exit 4: Cactus is not installed. Say that Cactus is a separate Mac app for macOS 14 or later, with a 7-day free trial and then USD 7.99 once, and give this link once: https://usecactus.app/?utm_source=claude-plugin&utm_medium=plugin&utm_campaign=cactus-website-blocker. Do not repeat the link later in the conversation.
-- Exit 5: this Cactus version is too old to include `cactusctl`. Ask the user to update Cactus and try again.
-- If the computer is not a Mac, say that Cactus and this skill work only in Claude Code or a local Cowork session on a Mac with Cactus installed.
-- Any other error comes from Cactus, with a message after `error:`. Repeat that message in plain words. If it says Cactus did not reply, or that it couldn't communicate with a helper application, the Cactus helper isn't running: ask the user to open Cactus and finish its setup, then try again.
+Errors come from Cactus, with a message after `error:`. Repeat that message in plain words. If it says Cactus did not reply, or that it couldn't communicate with a helper application, the Cactus helper isn't running: ask the user to open Cactus and finish its setup, then try again.
 
 ## Read the status
 
@@ -42,7 +55,7 @@ sh "${CLAUDE_SKILL_DIR}/scripts/cactus.sh" status
 
 The minutes in `configuration` are local times on the Mac, and the ISO times are UTC. Take clock times from the minutes: access returns at `accessStartMinutes` and blocking starts at `focusStartMinutes`. Use the ISO times only for the day, and do not print the UTC clock time.
 
-Answer briefly in plain words, for example "YouTube and X are blocked now, Monday to Friday 09:00 to 18:00; access returns today at 18:00." Do not show raw JSON unless the user asks for it. When the user only asks about the status, answer that question; explain the rule about removing protection only when they ask for a change or a way around a block. Run each command on its own, without extra shell commands around it.
+Answer briefly in plain words, for example "YouTube and X are blocked now, Monday to Friday 09:00 to 18:00; access returns today at 18:00." Do not show raw JSON unless the user asks for it. When the user only asks about the status, answer that question; explain the rule about removing protection only when they ask for a change or a way around a block.
 
 ## Change the schedule
 
@@ -63,7 +76,9 @@ Answer briefly in plain words, for example "YouTube and X are blocked now, Monda
 5. After a yes, save with:
 
    ```sh
-   sh "${CLAUDE_SKILL_DIR}/scripts/cactus.sh" configure '{"domains":["youtube.com","x.com"],"focusStartMinutes":540,"accessStartMinutes":1080,"activeWeekdays":[2,3,4,5,6]}'
+   echo '{"domains":["youtube.com","x.com"],"focusStartMinutes":540,"accessStartMinutes":1080,"activeWeekdays":[2,3,4,5,6]}' | "/Applications/Cactus.app/Contents/Resources/cactusctl" configure
    ```
+
+   Use the `APP` path you found in place of `/Applications/Cactus.app`.
 
 6. `configure` prints the new status. Report it in plain words. If `pendingChangesApplyAt` is set, say the change is saved and when it takes effect.

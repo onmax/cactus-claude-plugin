@@ -1,8 +1,9 @@
 name: Check against the real Cactus app
 
 # Run by hand. Downloads the public Cactus trial on a throwaway macOS runner,
-# starts its helper, and runs the plugin's script against it: status before
-# setup, a first schedule, a change that adds protection and one that removes it.
+# starts its helper, and runs the commands the skill tells Claude to run: status
+# before setup, a first schedule, a change that adds protection and one that
+# removes it.
 on:
   workflow_dispatch:
 
@@ -18,7 +19,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 15
     env:
-      SCRIPT: cactus-website-blocker/skills/cactus-schedule/scripts/cactus.sh
+      CTL: /Applications/Cactus.app/Contents/Resources/cactusctl
     steps:
       - uses: actions/checkout@v4
 
@@ -31,10 +32,16 @@ jobs:
           cp -R /tmp/cactus-dmg/Cactus.app /Applications/
           hdiutil detach -quiet /tmp/cactus-dmg
           /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" /Applications/Cactus.app/Contents/Info.plist
-          ls -l /Applications/Cactus.app/Contents/Resources/cactusctl
+          ls -l "$CTL"
+
+      - name: Find Cactus as the skill does
+        run: |
+          sleep 5
+          mdfind "kMDItemCFBundleIdentifier == 'app.cactus'"; echo "mdfind exit $?"
 
       - name: Status before the helper runs
-        run: sh "$SCRIPT" status; echo "exit $?"
+        run: |
+          "$CTL" status; echo "exit $?"
 
       - name: Start the Cactus helper
         run: |
@@ -55,22 +62,26 @@ jobs:
           sleep 3
 
       - name: Status with no schedule
-        run: sh "$SCRIPT" status; echo "exit $?"
+        run: |
+          "$CTL" status; echo "exit $?"
 
       - name: First schedule (all day, every day)
         run: |
-          sh "$SCRIPT" configure '{"domains":["youtube.com","x.com"],"focusStartMinutes":0,"accessStartMinutes":1439,"activeWeekdays":[1,2,3,4,5,6,7]}'; echo "exit $?"
+          echo '{"domains":["youtube.com","x.com"],"focusStartMinutes":0,"accessStartMinutes":1439,"activeWeekdays":[1,2,3,4,5,6,7]}' | "$CTL" configure; echo "exit $?"
           sleep 2
-          sh "$SCRIPT" status; echo "exit $?"
+          "$CTL" status; echo "exit $?"
 
       - name: Add a site
-        run: sh "$SCRIPT" configure '{"domains":["youtube.com","x.com","reddit.com"],"focusStartMinutes":0,"accessStartMinutes":1439,"activeWeekdays":[1,2,3,4,5,6,7]}'; echo "exit $?"
+        run: |
+          echo '{"domains":["youtube.com","x.com","reddit.com"],"focusStartMinutes":0,"accessStartMinutes":1439,"activeWeekdays":[1,2,3,4,5,6,7]}' | "$CTL" configure; echo "exit $?"
 
       - name: Remove a site during a block
-        run: sh "$SCRIPT" configure '{"domains":["youtube.com","reddit.com"],"focusStartMinutes":0,"accessStartMinutes":1439,"activeWeekdays":[1,2,3,4,5,6,7]}'; echo "exit $?"
+        run: |
+          echo '{"domains":["youtube.com","reddit.com"],"focusStartMinutes":0,"accessStartMinutes":1439,"activeWeekdays":[1,2,3,4,5,6,7]}' | "$CTL" configure; echo "exit $?"
 
       - name: Bad request
-        run: sh "$SCRIPT" configure '{"domains":[],"focusStartMinutes":0,"accessStartMinutes":0,"activeWeekdays":[]}'; echo "exit $?"
+        run: |
+          echo '{"domains":[],"focusStartMinutes":0,"accessStartMinutes":0,"activeWeekdays":[]}' | "$CTL" configure; echo "exit $?"
 
       - name: Helper log
         if: always()
