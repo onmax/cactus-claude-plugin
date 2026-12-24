@@ -28,7 +28,7 @@ Changes that add protection apply at once. Changes that remove protection, such 
 
 ## How it works
 
-The plugin has one skill. It finds Cactus through Spotlight or in `/Applications` and runs the app's own `cactusctl` with `status` or `configure`. If Cactus lives somewhere else, set `CACTUS_APP` to the app's path.
+The plugin has one skill and no code of its own. Claude finds Cactus with Spotlight (`mdfind`) or in `/Applications`, then runs the app's own `cactusctl` tool: `status` to read the schedule, and `configure` with the new schedule as JSON to save it.
 
 ## Data
 
@@ -40,4 +40,4 @@ Cactus keeps your schedule on your Mac. See the [Cactus privacy policy](https://
 
 Email support@usecactus.app.
 
-Cactus is made by Maxi, an independent developer. This plugin is not made or endorsed by Anthropic.
+Cactus is made by Max García, an independent developer. This plugin is not made or endorsed by Anthropic.
