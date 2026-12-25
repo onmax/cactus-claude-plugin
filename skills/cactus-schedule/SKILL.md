@@ -40,7 +40,12 @@ Then read the status with `APP`'s full path, quoted, and nothing else on the lin
 
 ## When cactusctl fails
 
-Errors come from Cactus, with a message after `error:`. Repeat that message in plain words. If it says Cactus did not reply, or that it couldn't communicate with a helper application, the Cactus helper isn't running: ask the user to open Cactus and finish its setup, then try again.
+Errors come from Cactus, with a message after `error:`. Repeat that message in plain words.
+
+If it says Cactus did not reply, or that it couldn't communicate with a helper application:
+
+1. If your commands run in a sandbox, as they do by default in Codex and the ChatGPT desktop app, the sandbox may be what blocks `cactusctl` from reaching the Cactus helper. Run the same command once more outside the sandbox, asking the user to approve it (in Codex, request escalated permissions) and saying it is needed to reach the Cactus app. Do this only for `cactusctl`.
+2. If it still fails outside the sandbox, or you aren't in one, the Cactus helper isn't running: ask the user to open Cactus and finish its setup, then try again.
 
 ## Read the status
 

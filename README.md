@@ -27,6 +27,8 @@ codex plugin add cactus-website-blocker@cactus
 
 In the ChatGPT desktop app, the source also shows up in the Plugins directory, where you can install it instead.
 
+Codex runs commands in a sandbox by default, and the sandbox stops `cactusctl` from reaching the Cactus helper. The first time, the agent asks you to approve running `cactusctl` outside the sandbox. Approve it, or Codex can't read your schedule.
+
 **Gemini CLI.**
 
 ```sh
