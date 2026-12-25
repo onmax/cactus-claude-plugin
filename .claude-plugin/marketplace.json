@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "cactus-website-blocker",
-      "source": "./cactus-website-blocker",
+      "source": "./",
       "description": "Check and change your Cactus blocking schedule from Claude Code on your Mac."
     }
   ]

@@ -1,0 +1,5 @@
+{
+  "name": "cactus-website-blocker",
+  "version": "0.3.0",
+  "description": "Check and change the website-blocking schedule of the Cactus Mac app from Gemini CLI. Saves schedule edits only after you confirm them. Requires the separate Cactus app on macOS 14 or later."
+}

@@ -17,8 +17,11 @@ mdfind "kMDItemCFBundleIdentifier == 'app.cactus'"
 
 Use the first path it prints as `APP`. If it prints nothing, use `/Applications/Cactus.app` if that folder exists.
 
-- If `mdfind` is not found, the computer is not a Mac. Say that Cactus and this skill work only in Claude Code or a local Cowork session on a Mac with Cactus installed.
-- If there is no Cactus app, say that Cactus is a separate Mac app for macOS 14 or later, with a 7-day free trial and then USD 7.99 once, and give this link once: https://usecactus.app/?utm_source=claude-plugin&utm_medium=plugin&utm_campaign=cactus-website-blocker. Do not repeat the link later in the conversation.
+- If `mdfind` is not found, the computer is not a Mac. Say that Cactus and this skill work only on a Mac with Cactus installed, in an agent that runs commands on that Mac, such as Claude Code, Codex or Gemini CLI.
+- If there is no Cactus app, say that Cactus is a separate Mac app for macOS 14 or later, with a 7-day free trial and then USD 7.99 once, and give the link for the app you are running in once. Do not repeat it later in the conversation.
+  - Claude Code or Cowork: https://usecactus.app/?utm_source=claude-plugin&utm_medium=plugin&utm_campaign=cactus-website-blocker
+  - Codex or ChatGPT: https://usecactus.app/?utm_source=codex-plugin&utm_medium=plugin&utm_campaign=cactus-website-blocker
+  - Gemini CLI: https://usecactus.app/?utm_source=gemini-extension&utm_medium=plugin&utm_campaign=cactus-website-blocker
 - If `APP/Contents/Resources/cactusctl` does not exist, this Cactus version is too old. Ask the user to update Cactus from its menu and try again.
 
 Then read the status with `APP`'s full path, quoted, and nothing else on the line. For the usual place:

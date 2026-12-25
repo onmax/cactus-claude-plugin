@@ -1,0 +1,60 @@
+{
+  "name": "cactus-website-blocker",
+  "version": "0.3.0",
+  "description": "Check and change the website-blocking schedule of the Cactus Mac app from Codex or the ChatGPT desktop app. Shows whether sites are blocked now and when that changes, and saves schedule edits only after you confirm them. Requires the separate Cactus app on macOS 14 or later.",
+  "author": {
+    "name": "Max García",
+    "email": "support@usecactus.app",
+    "url": "https://usecactus.app/about"
+  },
+  "homepage": "https://usecactus.app/?utm_source=codex-plugin&utm_medium=plugin&utm_campaign=cactus-website-blocker",
+  "repository": "https://github.com/onmax/cactus-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "cactus",
+    "website blocker",
+    "block websites",
+    "distraction blocker",
+    "focus",
+    "deep work",
+    "productivity",
+    "schedule",
+    "macos",
+    "mac",
+    "block youtube",
+    "block reddit",
+    "social media blocker"
+  ],
+  "skills": "./skills/",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "Cactus Website Blocker",
+    "shortDescription": "Check your Mac block schedule",
+    "longDescription": "Check and change the website-blocking schedule of Cactus, a separate Mac app, from Codex or the ChatGPT desktop app on that Mac. Ask whether a site is blocked right now, when access returns, or to add or remove sites, days or hours. The plugin reads the current schedule with the app's own cactusctl tool, shows you the new schedule, and saves it only after you say yes. It never helps shorten or get around a block: Cactus holds a block until it ends. Requires the Cactus app on macOS 14 or later, and works only in threads that run on that Mac, not on the web or phone.",
+    "developerName": "Max García",
+    "category": "Productivity",
+    "capabilities": [
+      "Check whether sites are blocked now",
+      "Change the schedule after you confirm"
+    ],
+    "websiteURL": "https://usecactus.app/?utm_source=codex-plugin&utm_medium=plugin&utm_campaign=cactus-website-blocker",
+    "supportURL": "https://usecactus.app/faq?utm_source=codex-plugin&utm_medium=plugin&utm_campaign=cactus-website-blocker",
+    "privacyPolicyURL": "https://usecactus.app/privacy",
+    "termsOfServiceURL": "https://usecactus.app/terms",
+    "defaultPrompt": [
+      "Is YouTube blocked right now in Cactus?",
+      "Add reddit.com to my Cactus blocks.",
+      "Make my Cactus block run from 8:00 to 17:00 on weekdays only."
+    ],
+    "brandColor": "#2F7D4F",
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "publication": {
+        "release_notes": "First release for Codex and ChatGPT: check and change the Cactus blocking schedule on your Mac, with a confirmation before any change."
+      }
+    }
+  }
+}
