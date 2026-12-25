@@ -1,7 +1,7 @@
 {
   "name": "cactus-website-blocker",
   "displayName": "Cactus Website Blocker",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Check and change the website-blocking schedule of the Cactus Mac app from Claude Code. Shows whether sites are blocked now and when that changes, and saves schedule edits only after you confirm them. Requires the separate Cactus app on macOS 14 or later.",
   "author": {
     "name": "Max García",
@@ -18,8 +18,8 @@
   ],
   "icon": ".claude-plugin/icon.png",
   "repository": "https://github.com/onmax/cactus-claude-plugin",
-  "documentationUrl": "https://github.com/onmax/cactus-claude-plugin/blob/main/cactus-website-blocker/README.md",
-  "privacyPolicyUrl": "https://github.com/onmax/cactus-claude-plugin/blob/main/cactus-website-blocker/README.md#data",
+  "documentationUrl": "https://github.com/onmax/cactus-claude-plugin#readme",
+  "privacyPolicyUrl": "https://github.com/onmax/cactus-claude-plugin#data",
   "supportUrl": "https://usecactus.app/faq?utm_source=claude-plugin&utm_medium=plugin&utm_campaign=cactus-website-blocker",
   "termsOfServiceUrl": "https://usecactus.app/terms"
 }

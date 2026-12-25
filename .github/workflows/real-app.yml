@@ -3,7 +3,8 @@ name: Check against the real Cactus app
 # Run by hand. Downloads the public Cactus trial on a throwaway macOS runner,
 # starts its helper, and runs the commands the skill tells Claude to run: status
 # before setup, a first schedule, a change that adds protection and one that
-# removes it.
+# removes it. It also runs status and a change inside the Codex sandbox, as Codex
+# and the ChatGPT desktop app would.
 on:
   workflow_dispatch:
 
@@ -65,6 +66,17 @@ jobs:
         run: |
           "$CTL" status; echo "exit $?"
 
+      - name: Install the Codex CLI
+        run: |
+          npm install -g @openai/codex@0.179.0 >/dev/null 2>&1; codex --version
+
+      - name: Status inside the Codex sandbox
+        run: |
+          for mode in read-only workspace-write; do
+            echo "== $mode"
+            codex sandbox -c "sandbox_mode=\"$mode\"" -- "$CTL" status; echo "exit $?"
+          done
+
       - name: First schedule (all day, every day)
         run: |
           echo '{"domains":["youtube.com","x.com"],"focusStartMinutes":0,"accessStartMinutes":1439,"activeWeekdays":[1,2,3,4,5,6,7]}' | "$CTL" configure; echo "exit $?"
@@ -74,6 +86,13 @@ jobs:
       - name: Add a site
         run: |
           echo '{"domains":["youtube.com","x.com","reddit.com"],"focusStartMinutes":0,"accessStartMinutes":1439,"activeWeekdays":[1,2,3,4,5,6,7]}' | "$CTL" configure; echo "exit $?"
+
+      - name: Add a site inside the Codex sandbox
+        run: |
+          for mode in read-only workspace-write; do
+            echo "== $mode"
+            codex sandbox -c "sandbox_mode=\"$mode\"" -- sh -c 'echo '"'"'{"domains":["youtube.com","x.com","reddit.com","news.ycombinator.com"],"focusStartMinutes":0,"accessStartMinutes":1439,"activeWeekdays":[1,2,3,4,5,6,7]}'"'"' | "$CTL" configure'; echo "exit $?"
+          done
 
       - name: Remove a site during a block
         run: |

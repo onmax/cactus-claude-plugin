@@ -17,8 +17,11 @@ mdfind "kMDItemCFBundleIdentifier == 'app.cactus'"
 
 Use the first path it prints as `APP`. If it prints nothing, use `/Applications/Cactus.app` if that folder exists.
 
-- If `mdfind` is not found, the computer is not a Mac. Say that Cactus and this skill work only in Claude Code or a local Cowork session on a Mac with Cactus installed.
-- If there is no Cactus app, say that Cactus is a separate Mac app for macOS 14 or later, with a 7-day free trial and then USD 7.99 once, and give this link once: https://usecactus.app/?utm_source=claude-plugin&utm_medium=plugin&utm_campaign=cactus-website-blocker. Do not repeat the link later in the conversation.
+- If `mdfind` is not found, the computer is not a Mac. Say that Cactus and this skill work only on a Mac with Cactus installed, in an agent that runs commands on that Mac, such as Claude Code, Codex or Gemini CLI.
+- If there is no Cactus app, say that Cactus is a separate Mac app for macOS 14 or later, with a 7-day free trial and then USD 7.99 once, and give the link for the app you are running in once. Do not repeat it later in the conversation.
+  - Claude Code or Cowork: https://usecactus.app/?utm_source=claude-plugin&utm_medium=plugin&utm_campaign=cactus-website-blocker
+  - Codex or ChatGPT: https://usecactus.app/?utm_source=codex-plugin&utm_medium=plugin&utm_campaign=cactus-website-blocker
+  - Gemini CLI: https://usecactus.app/?utm_source=gemini-extension&utm_medium=plugin&utm_campaign=cactus-website-blocker
 - If `APP/Contents/Resources/cactusctl` does not exist, this Cactus version is too old. Ask the user to update Cactus from its menu and try again.
 
 Then read the status with `APP`'s full path, quoted, and nothing else on the line. For the usual place:
@@ -37,7 +40,12 @@ Then read the status with `APP`'s full path, quoted, and nothing else on the lin
 
 ## When cactusctl fails
 
-Errors come from Cactus, with a message after `error:`. Repeat that message in plain words. If it says Cactus did not reply, or that it couldn't communicate with a helper application, the Cactus helper isn't running: ask the user to open Cactus and finish its setup, then try again.
+Errors come from Cactus, with a message after `error:`. Repeat that message in plain words.
+
+If it says Cactus did not reply, or that it couldn't communicate with a helper application:
+
+1. If your commands run in a sandbox, as they do by default in Codex and the ChatGPT desktop app, the sandbox may be what blocks `cactusctl` from reaching the Cactus helper. Run the same command once more outside the sandbox, asking the user to approve it (in Codex, request escalated permissions) and saying it is needed to reach the Cactus app. Do this only for `cactusctl`.
+2. If it still fails outside the sandbox, or you aren't in one, the Cactus helper isn't running: ask the user to open Cactus and finish its setup, then try again.
 
 ## Read the status
 
